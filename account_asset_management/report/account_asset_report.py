@@ -1,7 +1,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 # Copyright 2020 Tecnativa - Pedro M. Baeza
 
-from odoo import fields, models, tools
+from odoo import fields, models
 
 
 class AssetAssetReport(models.Model):
@@ -50,7 +50,7 @@ class AssetAssetReport(models.Model):
     )
 
     def init(self):
-        tools.drop_view_if_exists(self._cr, "account_asset_report")
+        self.env.cr.execute("DROP VIEW IF EXISTS account_asset_report")
         self._cr.execute(
             """
             CREATE OR REPLACE VIEW account_asset_report AS (
